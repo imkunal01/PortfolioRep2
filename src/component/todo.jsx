@@ -20,13 +20,20 @@ function Todo() {
       const updateTask = task.filter((curTask)=>curTask !== value )
       setTask(updateTask)
     }
-    
+    const [checkedItems, setCheckedItems] = useState([]);
+    const handleCheck = (item) => {
+      if (checkedItems.includes(item)) {
+        setCheckedItems(checkedItems.filter((checkedItem) => checkedItem !== item));
+      } else {
+        setCheckedItems([...checkedItems, item]);
+      }
+    };
   return (
     <section className="todo-container">
       <header>
         <h1 className="heading">Todo App</h1>
       </header>
-      <Clock/>
+      <Clock className="clock"/>             
       <section className="form">
         <form onSubmit={handleFormSubmit} >
             <div>
@@ -42,10 +49,11 @@ function Todo() {
                 <ul className="task-list" >
                 
                     {task.map((item, index) => (
-                        <li key={index} className="task-item">{item}<MdDelete className="DeleteButton" onClick={() => handleDelete(item)} /></li>
+                        <li key={index} className="task-item">{item}<MdDelete className="DeleteButton" onClick={() => handleDelete(item) } /></li>
                         
                         
                     ))}
+                    
                     
                 </ul>
             </div>
